@@ -14,12 +14,12 @@ public:
         if(head == NULL || head->next == NULL) return head;
         ListNode* cur = head;
         while(cur != NULL){
-            if(cur->next != NULL  && cur->val == cur->next->val ){
+             if( cur->next != NULL && cur->val == cur->next->val ){
                 cur->next = cur->next->next;
-            }
-            else {
+             }
+             else {
                 cur = cur->next;
-            }
+             }
         }
         return head;
     }
