@@ -15,8 +15,7 @@ public:
                     res_sum = sum;
                 }
                 if(sum == target){
-                    left++;
-                    right--;
+                    return sum;
                 }
                 else if (sum < target) left++;
                 else right--;
