@@ -4,7 +4,7 @@ public:
         string result = "";
         for(char c : str){
             if(c != '#') result.push_back(c);
-            else if(!result.empty()) result.pop_back();
+            else if( !result.empty()) result.pop_back();
         }
         return result;
     }
