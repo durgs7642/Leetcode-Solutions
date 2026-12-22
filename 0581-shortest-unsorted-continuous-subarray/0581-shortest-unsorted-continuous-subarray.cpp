@@ -1,20 +1,20 @@
 class Solution {
 public:
     int findUnsortedSubarray(vector<int>& nums) {
-        int n=nums.size();
-        int left = -1, right = -1;
-        int maxseen = nums[0], minseen = nums[n-1];
+        int n = nums.size();
+        int l = -1, r = -1;
+        int minseen = nums[n-1], maxseen = nums[0];
 
-        for(int i = 0; i<n;i++){
+        for(int i = 0; i<n ;i++){
             maxseen = max(maxseen, nums[i]);
-            if(nums[i] < maxseen) right = i;
+            if(nums[i] < maxseen) r = i;
         }
 
-        for(int i = n-2; i>= 0; i--){
+        for(int i = n-1; i>=0 ;i--){
             minseen = min(minseen, nums[i]);
-            if(nums[i] > minseen) left = i;
+            if( nums[i] > minseen) l = i;
         }
-        if(right == -1) return 0;
-        return right - left + 1;
+        if(r == -1) return 0;
+        return r- l + 1;
     }
 };
